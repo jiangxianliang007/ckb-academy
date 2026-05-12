@@ -1,0 +1,42 @@
+{
+  "name": "ckb-academy",
+  "private": true,
+  "workspaces": [
+    "site",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "turbo run build",
+    "dev:site": "turbo run dev --filter site",
+    "clean": "turbo run clean && rm -rf node_modules",
+    "format": "prettier --write --ignore-path .gitignore '{packages,site}/**/*.{js,jsx,ts,tsx}'",
+    "prepare": "husky install"
+  },
+  "lint-staged": {
+    "*.{md,json}": [
+      "prettier --write"
+    ],
+    "*.ts?(x)": [
+      "eslint",
+      "prettier --write"
+    ],
+    "package.json": "npx sort-package-json"
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "5.57.0",
+    "@typescript-eslint/parser": "5.57.0",
+    "eslint": "8.37.0",
+    "eslint-config-prettier": "8.8.0",
+    "eslint-import-resolver-typescript": "2.7.1",
+    "eslint-plugin-import": "2.27.5",
+    "eslint-plugin-prettier": "4.2.1",
+    "eslint-plugin-simple-import-sort": "10.0.0",
+    "eslint-plugin-solid": "0.12.1",
+    "prettier": "^2.8.4",
+    "turbo": "latest"
+  },
+  "packageManager": "yarn@1.22.19",
+  "dependencies": {
+    "husky": "^8.0.3"
+  }
+}
